@@ -683,3 +683,11 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
   .cta, .marquee__go, .winter__poster img { transition: none; }
   .winter__poster:hover img { transform: none; }
 }
+
+/* ---------- Review fixes, 2026-12-22 (the reviewer agent's measurements) ----------
+   1. Under 371 px wide the page was wider than the screen: the booking address could not break in the press kit's
+      rows. It may break now (only where there is no room for it).
+   2. The booking page and the "page not found" page have no bar across the top, so they must not leave room for one
+      (their menu started 40 px down; the not-found page's glow stopped 40 px short). Both have <body class="plain">. */
+.facts dd { min-width: 0; overflow-wrap: anywhere; }
+.plain { --bar: 0px; }
