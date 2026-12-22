@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" class="no-js" data-show-ends="2027-01-30T02:30:00-05:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Micah Lawrence and Ruby</title>
+  <meta name="description" content="Micah Lawrence and Ruby. Live soul and R&amp;B built to move a room. Lowell, Massachusetts.">
+  <meta name="theme-color" content="#0a0306">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="media/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Ruby">
+  <link rel="canonical" href="https://makomav.github.io/ruby-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Micah Lawrence and Ruby">
+  <meta property="og:title" content="Micah Lawrence and Ruby">
+  <meta property="og:description" content="Winter Ruby Fest: Fri Jan 29, 2027. Taffeta Music Hall, Lowell. Tickets are live.">
+  <meta property="og:url" content="https://makomav.github.io/ruby-site/">
+  <meta property="og:image" content="https://makomav.github.io/ruby-site/media/social/winter-ruby-fest.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="The Winter Ruby Fest banner: a crowd with their hands up. Fri Jan 29, doors 7 PM, Taffeta Music Hall, Lowell, MA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicEvent",
+  "name": "Winter Ruby Fest",
+  "startDate": "2027-01-29T19:30:00-05:00",
+  "doorTime": "2027-01-29T19:00:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "MusicVenue",
+    "name": "Taffeta Music Hall",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "122 Western Ave",
+      "addressLocality": "Lowell",
+      "addressRegion": "MA",
+      "postalCode": "01851",
+      "addressCountry": "US"
+    }
+  },
+  "performer": {
+    "@type": "MusicGroup",
+    "name": "Micah Lawrence and Ruby",
+    "url": "https://makomav.github.io/ruby-site/"
+  },
+  "organizer": {
+    "@type": "MusicGroup",
+    "name": "Micah Lawrence and Ruby",
+    "url": "https://makomav.github.io/ruby-site/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets",
+    "availability": "https://schema.org/InStock"
+  },
+  "description": "A night of fashion and music. With the team from Vlush Fest, designers take the runway, then Ruby plays a live concert.",
+  "typicalAgeRange": "18-",
+  "image": [
+    "https://makomav.github.io/ruby-site/media/social/winter-ruby-fest.jpg"
+  ]
+}
+  </script>
+  <link rel="preload" as="image" href="media/photos/hero-micah-dark.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="media/fonts.css?v=85ce8bb6">
+  <link rel="stylesheet" href="styles.css?v=b6bfce8c">
+  <script>
+    // Tell the styles that scripts work. If app.js never shows up, go back to the plain page after a moment.
+    document.documentElement.className = 'js';
+    setTimeout(function () { if (!window.rubyRoom) { document.documentElement.className = 'no-js'; } }, 2500);
+    // Once the show is over, its parts come down by themselves (the styles hide them when this mark is gone).
+    (function (page) {
+      var ends = page.getAttribute('data-show-ends');
+      if (ends && !(Date.now() < Date.parse(ends))) { page.removeAttribute('data-show-ends'); }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#listen">Skip the room</a>
+
+  <a class="marquee" data-show-live href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">
+    <span class="marquee__date">Fri Jan 29</span>
+    <span class="marquee__name">Winter Ruby Fest</span>
+    <span class="marquee__where">Taffeta Music Hall, Lowell</span>
+    <span class="marquee__go">Tickets</span>
+  </a>
+
+  <header class="top">
+    <a class="top__mark" href="#room" aria-label="Ruby, back to the top">RUBY</a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#listen">Listen</a>
+      <a href="#shows">Shows</a>
+      <a href="#world">The World</a>
+      <a href="#vip">VIP</a>
+      <a href="#press">Press kit</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="room" class="room" aria-label="The room">
+      <div class="room__stage">
+        <img class="room__dark" src="media/photos/hero-micah-dark.jpg" alt="" aria-hidden="true" decoding="async">
+        <img class="room__lit" id="room-photo" src="media/photos/hero-micah.jpg" decoding="async"
+             alt="Micah Lawrence singing on an outdoor stage at night, one arm stretched out, a drum kit behind him.">
+        <video class="room__reel" id="room-reel" muted loop playsinline preload="none"
+               poster="media/video/hero-poster.jpg"
+               aria-label="Silent reel: Ruby playing, and the people in the room.">
+          <source src="media/video/hero.mp4" type="video/mp4">
+        </video>
+        <canvas class="room__light" id="room-light" aria-hidden="true"></canvas>
+        <div class="room__shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="ball" id="ball" aria-hidden="true">
+        <canvas class="ball__canvas" id="ball-canvas" width="264" height="264"></canvas>
+      </div>
+
+      <div class="room__words">
+        <p class="room__name">Micah Lawrence and</p>
+        <h1 class="sign">
+          <span class="sign__off" aria-hidden="true">RUBY</span>
+          <span class="sign__on">RUBY</span>
+        </h1>
+        <p class="room__line">You won&rsquo;t know till you come to the show.</p>
+
+        <div class="room__controls">
+          <p class="room__hint" id="room-hint" aria-hidden="true"><span class="for-mouse">Move the light.</span><span class="for-touch">Drag the light.</span> Find Micah.</p>
+          <button type="button" class="ghost" id="lights" aria-pressed="false">Lights up</button>
+          <button type="button" class="ghost" id="reel-toggle" hidden>Pause the reel</button>
+        </div>
+        <noscript><p class="room__noscript"><a href="media/video/hero.mp4">Watch the silent reel</a></p></noscript>
+      </div>
+
+      <p class="credit room__credit room__credit--photo">Photo: Max Wilder Media</p>
+      <p class="credit room__credit room__credit--reel">Reel. Video: Mark. Photos: Cole. Photobooth: Saphire Productions.</p>
+    </section>
+
+    <section id="winter" class="winter" data-show-live aria-labelledby="winter-title">
+      <canvas class="winter__snow" id="snow" aria-hidden="true"></canvas>
+      <div class="wrap winter__grid">
+        <div class="winter__head">
+          <p class="eyebrow reveal">Winter Ruby Fest<span class="winter__count" data-countdown="2027-01-29"></span></p>
+          <h2 class="title winter__title reveal" id="winter-title">On January 29, <span>the world moves indoors.</span></h2>
+          <p class="say reveal">A night of fashion and music. With the team from Vlush Fest, designers take the runway, then Ruby plays a live concert.</p>
+          <p class="winter__buy reveal">
+            <a class="cta" href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">Tickets</a>
+            <span class="winter__early" data-until="2027-01-06T00:00:00-05:00" hidden>Early bird tickets are up.</span>
+          </p>
+        </div>
+
+        <a class="winter__poster lightup" href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">
+          <img src="media/photos/wrf-flyer.jpg" width="1080" height="1350" loading="lazy" decoding="async"
+               alt="The Winter Ruby Fest flyer, in red light: Micah on stage, seen from behind, reaching a hand out to the crowd. RubyFest, Winter, Music + Fashion. Fri Jan 29, doors 7 PM, Taffeta Music Hall, Lowell, MA. Tap for tickets.">
+          <span class="credit">Photo: Max Wilder Media</span>
+        </a>
+
+        <div class="winter__info">
+          <dl class="facts reveal">
+            <div><dt>When</dt><dd>Fri Jan 29, 2027</dd></div>
+            <div><dt>Time</dt><dd><span class="nowrap">Doors 7:00 PM,</span> <span class="nowrap">show 7:30 PM</span></dd></div>
+            <div><dt>Where</dt><dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" data-apple="https://maps.apple.com/?daddr=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" target="_blank" rel="noopener" data-directions>Taffeta Music Hall</a><span class="facts__small">122 Western Ave, Lowell, MA</span></dd></div>
+            <div><dt>Ages</dt><dd>18+<span class="facts__small">Under 18 with a parent or legal guardian</span></dd></div>
+          </dl>
+          <p class="winter__more reveal">
+            <a class="ghost" href="winter-ruby-fest.ics" data-calendar data-google="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Winter+Ruby+Fest&amp;dates=20270130T000000Z%2F20270130T033000Z&amp;details=Doors+7%3A00+PM.+Show+7%3A30+PM.%0A18%2B+%28under+18+with+a+parent+or+legal+guardian%29.%0ATickets%3A+https%3A%2F%2Fwww.taffetamusic.com%2Fshows%2Fwinter-ruby-fest-29-jan%23tickets&amp;location=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851">Add to calendar</a>
+            <a class="ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" data-apple="https://maps.apple.com/?daddr=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" target="_blank" rel="noopener" data-directions>Directions</a>
+            <button type="button" class="ghost" data-share data-share-title="Winter Ruby Fest"
+                    data-share-text="Winter Ruby Fest. Fri Jan 29, Taffeta Music Hall, Lowell." hidden>Share</button>
+          </p>
+          <p class="winter__note reveal">Parking is in the main lot or along the street; the far lot is for residents. For ride share, use 110 Western Ave. <a href="https://www.taffetamusic.com/faqs" target="_blank" rel="noopener">Taffeta&rsquo;s FAQs</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="listen" class="listen">
+      <div class="wrap listen__grid">
+        <div class="listen__words">
+          <p class="eyebrow reveal">Listen</p>
+          <h2 class="title title--song reveal"><span>Back to</span> <span class="title__hollow">the Club</span></h2>
+        </div>
+        <div class="record reveal" aria-hidden="true">
+          <div class="record__disc">
+            <div class="record__label"><span>RUBY</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shows" class="shows">
+      <figure class="shows__photo lightup">
+        <img src="media/photos/shows-stage.jpg" width="1600" height="878" loading="lazy" decoding="async"
+             alt="Seen from behind the band at night: the bass player and Micah face a crowd lit by stage lights.">
+        <figcaption class="credit">Photo: Max Wilder Media</figcaption>
+      </figure>
+      <div class="wrap shows__body">
+        <h2 class="title reveal">Shows</h2>
+
+        <h3 class="minor reveal">Coming up</h3>
+        <ul class="dates reveal">
+          <li class="date" data-show-live>
+            <span class="date__when">Fri Jan 29, 2027</span>
+            <span class="date__what">Winter Ruby Fest</span>
+            <span class="date__where"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" data-apple="https://maps.apple.com/?daddr=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" target="_blank" rel="noopener" data-directions>Taffeta Music Hall, Lowell</a></span>
+            <span class="date__go"><a class="ghost" href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">Tickets</a></span>
+          </li>
+          <li class="date" data-no-show>
+            <span class="date__when">New dates soon</span>
+          </li>
+        </ul>
+
+        <ul class="strip reveal" aria-label="Pictures from Ruby shows">
+          <li class="shot">
+            <img src="media/photos/strip-band.jpg" width="1192" height="1200" loading="lazy" decoding="async"
+                 alt="Micah singing on the outdoor stage at night with one arm up, the drummer and the bass player behind him.">
+            <span class="credit">Photo: Cole</span>
+          </li>
+          <li class="shot">
+            <img src="media/photos/strip-derek.jpg" width="942" height="1200" loading="lazy" decoding="async"
+                 alt="Derek playing a red keyboard, seen from above, the Ruby Fest banner behind him.">
+            <span class="credit">Photo: Cole</span>
+          </li>
+          <li class="shot">
+            <img src="media/photos/strip-fire.jpg" width="754" height="1200" loading="lazy" decoding="async"
+                 alt="A fire dancer on the lawn at night, flames looping around him, the band on the stage behind.">
+            <span class="credit">Photo: Cole</span>
+          </li>
+          <li class="shot">
+            <img src="media/photos/strip-dancer.jpg" width="938" height="1200" loading="lazy" decoding="async"
+                 alt="A dancer in a yellow jersey mid-move on the lawn at night, light trails around her, two friends watching.">
+            <span class="credit">Photo: Cole</span>
+          </li>
+          <li class="shot">
+            <img src="media/photos/strip-crew.jpg" width="938" height="1200" loading="lazy" decoding="async"
+                 alt="The dance crew dancing on the lawn at night under colored light trails, the house lit up behind.">
+            <span class="credit">Photo: Cole</span>
+          </li>
+          <li class="shot">
+            <img src="media/photos/strip-friends.jpg" width="958" height="1200" loading="lazy" decoding="async"
+                 alt="Two friends laughing with their arms around each other, under green trees in daylight.">
+            <span class="credit">Photo: Cole</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="world" class="world">
+      <div class="wrap">
+        <p class="eyebrow reveal">The World</p>
+        <h2 class="title reveal">We&rsquo;re Ruby, and this is the world our music lives in.</h2>
+      </div>
+      <div class="world__grid">
+        <figure class="pane pane--music lightup">
+          <img src="media/photos/world-music.jpg" width="1600" height="1322" loading="lazy" decoding="async"
+               alt="Micah at the microphone at night, the drummer and the bass player on either side of him.">
+          <figcaption><span class="pane__label">Music</span><span class="credit">Photo: Cole</span></figcaption>
+        </figure>
+        <figure class="pane pane--fashion lightup">
+          <img src="media/photos/world-fashion.jpg" width="1280" height="1600" loading="lazy" decoding="async"
+               alt="A model in a hand-painted hoodie and painted denim shorts in front of the stage, light trails around her.">
+          <figcaption><span class="pane__label">Fashion</span><span class="credit">Photo: Cole</span></figcaption>
+        </figure>
+        <figure class="pane pane--dance lightup">
+          <img src="media/photos/world-dance.jpg" width="1064" height="1600" loading="lazy" decoding="async"
+               alt="Majesty drops low on the lawn at night, streaks of colored light behind.">
+          <figcaption><span class="pane__label">Dance</span><span class="credit">Photo: Cole</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="vip" class="vip">
+      <svg class="rope" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="rope__shadow" d="M30 38 C 300 154, 900 154, 1170 38" />
+        <path class="rope__cord" d="M30 30 C 300 146, 900 146, 1170 30" />
+        <path class="rope__shine" d="M60 36 C 320 136, 880 136, 1140 36" />
+        <path class="rope__knob" d="M30 30 h0.01" />
+        <path class="rope__knob" d="M1170 30 h0.01" />
+      </svg>
+      <div class="wrap vip__body">
+        <h2 class="title title--vip reveal">VIP</h2>
+        <p class="say say--big reveal">To be at a Ruby event is to make friends and be with people who love the world as much as you do.</p>
+        <p class="say reveal">Listening parties at the Cove. Invite only.</p>
+        <p class="vip__go reveal"><a class="ghost" href="https://ig.me/m/rubymusiclive" target="_blank" rel="noopener">Ask about it in our DMs</a></p>
+      </div>
+    </section>
+
+    <section id="press" class="press">
+      <div class="wrap press__grid">
+        <figure class="press__photo lightup">
+          <img src="media/photos/press-micah.jpg" width="1600" height="1286" loading="lazy" decoding="async"
+               alt="Micah Lawrence at the microphone at night, one arm raised high, the drummer and the bass player behind him.">
+          <figcaption class="credit">Photo: Cole</figcaption>
+        </figure>
+        <div class="press__words">
+          <p class="eyebrow reveal">Press kit</p>
+          <h2 class="title reveal">Live soul and R&amp;B built to move a room.</h2>
+          <p class="bio reveal">Ruby is a youthful live soul / R&amp;B act from Lowell, Massachusetts, built around real instrumentation, strong visual identity, and a crowd-focused show. They have a vision for the future of live entertainment, and it includes bringing the art forms together.</p>
+          <dl class="facts reveal">
+            <div><dt>On the bill</dt><dd>Micah Lawrence and Ruby</dd></div>
+            <div><dt>The band</dt><dd>
+              <ul class="band">
+                <li>Micah Lawrence <span class="band__role">vocals</span> <a href="https://www.instagram.com/micahlawrence_/" target="_blank" rel="noopener">@micahlawrence_</a></li>
+                <li>Derek <span class="band__role">keys</span> <a href="https://www.instagram.com/whatderek/" target="_blank" rel="noopener">@whatderek</a></li>
+                <li>Majesty <span class="band__role">drums</span> <a href="https://www.instagram.com/majesty.from.jupiter/" target="_blank" rel="noopener">@majesty.from.jupiter</a></li>
+                <li>Ethan <span class="band__role">bass</span> <a href="https://www.instagram.com/shortlocs/" target="_blank" rel="noopener">@shortlocs</a></li>
+              </ul>
+            </dd></div>
+            <div data-show-live><dt>Next show</dt><dd><a href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">Winter Ruby Fest</a><span class="facts__small">Fri Jan 29, 2027. Taffeta Music Hall, Lowell</span></dd></div>
+            <div><dt>Follow</dt><dd class="inline-links"><a href="https://www.instagram.com/rubymusiclive/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.tiktok.com/@rubymusiclive" target="_blank" rel="noopener">TikTok</a> <a href="https://www.youtube.com/@rubymusiclive" target="_blank" rel="noopener">YouTube</a></dd></div>
+            <div><dt>Booking</dt><dd><a href="mailto:rubybandbookings@gmail.com?subject=Booking%20Ruby">rubybandbookings@gmail.com</a></dd></div>
+            <div><dt>For bookers</dt><dd><a href="booking.html">The events and the numbers</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="last" aria-label="Last word">
+      <p class="last__line reveal">Shows end, <span>but worlds never do.</span></p>
+      <p class="last__go reveal"><a class="ghost" href="https://www.instagram.com/rubymusiclive/" target="_blank" rel="noopener">Follow @rubymusiclive</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__mark" aria-hidden="true">RUBY</p>
+    <p>Micah Lawrence and Ruby. Lowell, Massachusetts.</p>
+    <nav class="foot__links" aria-label="Ruby elsewhere">
+      <a href="https://www.instagram.com/rubymusiclive/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@rubymusiclive" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@rubymusiclive" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <p>Booking: <a href="mailto:rubybandbookings@gmail.com?subject=Booking%20Ruby">rubybandbookings@gmail.com</a></p>
+    <p class="foot__small">Photos by Max Wilder Media and Cole, named on each picture. Reel: video by Mark, photos by Cole, photobooth by Saphire Productions.</p>
+  </footer>
+
+  <script src="app.js?v=961b1178"></script>
+</body>
+</html>
