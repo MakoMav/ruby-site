@@ -27,6 +27,7 @@
   "@type": "MusicEvent",
   "name": "Winter Ruby Fest",
   "startDate": "2027-01-29T19:30:00-05:00",
+  "endDate": "2027-01-29T22:30:00-05:00",
   "doorTime": "2027-01-29T19:00:00-05:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -47,11 +48,6 @@
     "name": "Micah Lawrence and Ruby",
     "url": "https://makomav.github.io/ruby-site/"
   },
-  "organizer": {
-    "@type": "MusicGroup",
-    "name": "Micah Lawrence and Ruby",
-    "url": "https://makomav.github.io/ruby-site/"
-  },
   "offers": {
     "@type": "Offer",
     "url": "https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets",
@@ -66,7 +62,7 @@
   </script>
   <link rel="preload" as="image" href="media/photos/hero-micah-dark.jpg" fetchpriority="high">
   <link rel="stylesheet" href="media/fonts.css?v=85ce8bb6">
-  <link rel="stylesheet" href="styles.css?v=8b39a06b">
+  <link rel="stylesheet" href="styles.css?v=6f3d2550">
   <script>
     // Tell the styles that scripts work. If app.js never shows up, go back to the plain page after a moment.
     document.documentElement.className = 'js';
@@ -79,7 +75,8 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#listen">Skip the room</a>
+  <a class="skip" href="#winter" data-show-live>Skip the room</a>
+  <a class="skip" href="#listen" data-no-show>Skip the room</a>
 
   <a class="marquee" data-show-live href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">
     <span class="marquee__date">Fri Jan 29</span>
@@ -159,10 +156,10 @@
 
         <div class="winter__info">
           <dl class="facts reveal">
-            <div><dt>When</dt><dd>Fri Jan 29, 2027</dd></div>
+            <div><dt>When</dt><dd><a href="winter-ruby-fest.ics" data-calendar data-google="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Winter+Ruby+Fest&amp;dates=20270130T000000Z%2F20270130T033000Z&amp;details=Doors+7%3A00+PM.+Show+7%3A30+PM.%0A18%2B+%28under+18+with+a+parent+or+legal+guardian%29.%0ATickets%3A+https%3A%2F%2Fwww.taffetamusic.com%2Fshows%2Fwinter-ruby-fest-29-jan%23tickets&amp;location=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" aria-label="Fri Jan 29, 2027: add it to your calendar">Fri Jan 29, 2027</a></dd></div>
             <div><dt>Time</dt><dd><span class="nowrap">Doors 7:00 PM,</span> <span class="nowrap">show 7:30 PM</span></dd></div>
             <div><dt>Where</dt><dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" data-apple="https://maps.apple.com/?daddr=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" target="_blank" rel="noopener" data-directions>Taffeta Music Hall</a><span class="facts__small">122 Western Ave, Lowell, MA</span></dd></div>
-            <div><dt>Ages</dt><dd>18+<span class="facts__small">Under 18 with a parent or legal guardian</span></dd></div>
+            <div><dt>Ages</dt><dd>18+<span class="facts__small">Under 18 with a parent or legal guardian. ID required at the door.</span></dd></div>
           </dl>
           <p class="winter__more reveal">
             <a class="ghost" href="winter-ruby-fest.ics" data-calendar data-google="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Winter+Ruby+Fest&amp;dates=20270130T000000Z%2F20270130T033000Z&amp;details=Doors+7%3A00+PM.+Show+7%3A30+PM.%0A18%2B+%28under+18+with+a+parent+or+legal+guardian%29.%0ATickets%3A+https%3A%2F%2Fwww.taffetamusic.com%2Fshows%2Fwinter-ruby-fest-29-jan%23tickets&amp;location=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851">Add to calendar</a>
@@ -170,7 +167,7 @@
             <button type="button" class="ghost" data-share data-share-title="Winter Ruby Fest"
                     data-share-text="Winter Ruby Fest. Fri Jan 29, Taffeta Music Hall, Lowell." hidden>Share</button>
           </p>
-          <p class="winter__note reveal">Parking is in the main lot or along the street; the far lot is for residents. For ride share, use 110 Western Ave. <a href="https://www.taffetamusic.com/faqs" target="_blank" rel="noopener">Taffeta&rsquo;s FAQs</a></p>
+          <p class="winter__note reveal">The way in is at the top of the ramp, across from the train tracks. Parking is in the main lot or along the street; the far lot is for residents. For ride share, use <a href="https://www.google.com/maps/search/?api=1&amp;query=110+Western+Ave%2C+Lowell%2C+MA" data-apple="https://maps.apple.com/?address=110+Western+Ave%2C+Lowell%2C+MA" target="_blank" rel="noopener" data-directions>110 Western Ave</a>. <a href="https://www.taffetamusic.com/faqs" target="_blank" rel="noopener">Taffeta&rsquo;s FAQs</a></p>
         </div>
       </div>
     </section>
@@ -201,8 +198,8 @@
         <h3 class="minor reveal">Coming up</h3>
         <ul class="dates reveal">
           <li class="date" data-show-live>
-            <span class="date__when">Fri Jan 29, 2027</span>
-            <span class="date__what">Winter Ruby Fest</span>
+            <span class="date__when"><a href="winter-ruby-fest.ics" data-calendar data-google="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Winter+Ruby+Fest&amp;dates=20270130T000000Z%2F20270130T033000Z&amp;details=Doors+7%3A00+PM.+Show+7%3A30+PM.%0A18%2B+%28under+18+with+a+parent+or+legal+guardian%29.%0ATickets%3A+https%3A%2F%2Fwww.taffetamusic.com%2Fshows%2Fwinter-ruby-fest-29-jan%23tickets&amp;location=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" aria-label="Fri Jan 29, 2027: add it to your calendar">Fri Jan 29, 2027</a></span>
+            <span class="date__what"><a href="#winter">Winter Ruby Fest</a></span>
             <span class="date__where"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" data-apple="https://maps.apple.com/?daddr=Taffeta+Music+Hall%2C+122+Western+Ave%2C+Lowell%2C+MA+01851" target="_blank" rel="noopener" data-directions>Taffeta Music Hall, Lowell</a></span>
             <span class="date__go"><a class="ghost" href="https://www.taffetamusic.com/shows/winter-ruby-fest-29-jan#tickets" target="_blank" rel="noopener">Tickets</a></span>
           </li>
@@ -334,6 +331,6 @@
     <p class="foot__small">Photos by Max Wilder Media and Cole, named on each picture. Reel: video by Mark, photos by Cole, photobooth by Saphire Productions.</p>
   </footer>
 
-  <script src="app.js?v=961b1178"></script>
+  <script src="app.js?v=cd19f00f"></script>
 </body>
 </html>

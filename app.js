@@ -78,8 +78,11 @@
      ------------------------------------------------------------------------------------------------------------ */
   (function headlineFace() {
     try {
-      var loaded = document.fonts ? Array.prototype.slice.call(document.fonts) : [];
-      if (loaded.some(function (face) { return /notable/i.test(face.family); })) { return; }      // the real one is here
+      var real = false;                             // is the real headline font (Notable) on this page?
+      if (document.fonts && document.fonts.forEach) {
+        document.fonts.forEach(function (face) { if (/notable/i.test(face.family)) { real = true; } });
+      }
+      if (real) { return; }
       var probe = document.createElement('span');
       probe.textContent = 'RUBY ruby 0129';
       probe.style.cssText = 'position:absolute;left:-9999px;top:0;font-size:40px;white-space:nowrap;font-family:monospace';
@@ -97,11 +100,14 @@
          and the light that falls like snow in the Winter Ruby Fest part. Everything here is extra: with no
          script the links still work (the calendar file, Google's map).
      ------------------------------------------------------------------------------------------------------------ */
-  (function theShow() {
+  try { (function theShow() {
     var UA = navigator.userAgent || '';
     var APPLE = /iPhone|iPad|iPod|Macintosh/.test(UA);
-    // Pages opened inside another app (Instagram, TikTok, Facebook...) can't hand a calendar file to the phone.
-    var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Line\//i.test(UA);
+    // Pages opened inside another app (Instagram, TikTok, Facebook, Threads, X...) can't hand a calendar file to
+    // the phone. Named apps first; then any iPhone or iPad page that isn't in a real browser (Safari, Chrome,
+    // Firefox and Edge all say "Safari/" there; an app's own page view doesn't).
+    var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Pinterest|LinkedInApp|Line\/|GSA\//i.test(UA) ||
+      (/iPhone|iPad|iPod/.test(UA) && !/Safari\//.test(UA));
 
     // "in 38 days", "tomorrow", "tonight": counted in days on the show's own clock (Eastern time).
     each(document.querySelectorAll('[data-countdown]'), function (el) {
@@ -199,9 +205,11 @@
     }
     function sizeSnow() {
       var box = host.getBoundingClientRect();
-      sw = Math.max(1, Math.round(box.width));
-      sh = Math.max(1, Math.round(box.height));
-      sk = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = Math.max(1, Math.round(box.width));
+      var h = Math.max(1, Math.round(box.height));
+      var k = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (w === sw && h === sh && k === sk && flakes.length) { return; }      // same size: leave the picture alone
+      sw = w; sh = h; sk = k;
       snow.width = Math.round(sw * sk);
       snow.height = Math.round(sh * sk);
       var want = Math.max(34, Math.min(120, Math.round(sw * sh / 11000)));
@@ -242,7 +250,7 @@
     }
     sizeSnow();
     new IntersectionObserver(function (entries) {
-      seen = entries[0].isIntersecting;
+      seen = entries[entries.length - 1].isIntersecting;
       if (seen) { snowGo(); }
     }, { threshold: 0 }).observe(host);
     document.addEventListener('visibilitychange', snowGo);
@@ -251,7 +259,10 @@
       if (snowResize) { return; }
       snowResize = window.requestAnimationFrame(function () { snowResize = 0; sizeSnow(); });
     });
-  })();
+  })(); } catch (err) {
+    // The show's extras are extra: every link still works without them. Said in the console so a check sees it.
+    if (window.console && console.error) { console.error('Ruby site: the show extras stopped early', err); }
+  }
 
   /* ------------------------------------------------------------------------------------------------------------
      2. The room
