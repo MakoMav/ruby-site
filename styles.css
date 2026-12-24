@@ -649,6 +649,7 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
 .winter__note { font-size: 13.5px; line-height: 1.5; color: var(--dust); max-width: 34em; margin-top: 22px; }
 .nowrap { white-space: nowrap; }
 .winter__note a { color: var(--blush); text-decoration-color: var(--hot); text-underline-offset: 4px; white-space: nowrap; }
+.winter .say a { text-decoration-color: var(--hot); text-underline-offset: 4px; }
 @media (max-width: 520px) {
   .winter__buy .cta { width: 100%; }
   .winter__more .ghost { flex: 1 1 auto; justify-content: center; text-align: center; }
