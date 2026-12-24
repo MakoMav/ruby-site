@@ -1,4 +1,4 @@
-/* Ruby site prototype: the room.
+/* Ruby site: the room.
 
    The page opens with the lights off. A mirror ball hangs over a dark red room and the visitor steers its light
    (mouse, or a finger dragged sideways). Where the light falls, the picture shows in full color. Rest the light on
@@ -10,8 +10,9 @@
    Preview helpers (add to the address): #lights-up starts with the lights on, #dark never finds Micah by itself,
    #find goes straight to him.
 
-   Since 2026-12-22 the same file also looks after the show's small parts (section 1b): the countdown, the calendar
-   and map links, Share, and the light that falls like snow in the Winter Ruby Fest part. */
+   Since 2026-12-22 the same file also looks after the show's small parts (section 1b): the calendar and map links
+   that fit this phone, Share, and the lines that are only true until a day. Since 2026-12-24 also the RubyFest
+   part (section 1c): the wall of posters and the film. */
 (function () {
   'use strict';
 
@@ -96,9 +97,9 @@
   })();
 
   /* ------------------------------------------------------------------------------------------------------------
-     1b. The show (2026-12-22): how many days are left, the calendar and the map that fit this phone, Share,
-         and the light that falls like snow in the Winter Ruby Fest part. Everything here is extra: with no
-         script the links still work (the calendar file, Google's map).
+     1b. The show (2026-12-22): the calendar and the map that fit this phone, Share, and the lines that are only
+         true until a day. Everything here is extra: with no script the links still work (the calendar file,
+         Google's map).
      ------------------------------------------------------------------------------------------------------------ */
   try { (function theShow() {
     var UA = navigator.userAgent || '';
@@ -109,21 +110,7 @@
     var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Pinterest|LinkedInApp|Line\/|GSA\//i.test(UA) ||
       (/iPhone|iPad|iPod/.test(UA) && !/Safari\//.test(UA));
 
-    // "in 38 days", "tomorrow", "tonight": counted in days on the show's own clock (Eastern time).
-    each(document.querySelectorAll('[data-countdown]'), function (el) {
-      var day = el.getAttribute('data-countdown');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { return; }
-      var today;
-      try {
-        today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      } catch (err) { return; }
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) { return; }
-      var days = Math.round((Date.parse(day + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
-      var words = days > 1 ? 'in ' + days + ' days' : days === 1 ? 'tomorrow' : days === 0 ? 'tonight' : '';
-      if (words) { el.textContent = ' \u00b7 ' + words; }
-    });
-
-    // A line that is only true until a day (the early bird): shown until then, gone after.
+    // A line that is only true until a day (the early price, the shop's Christmas hours): shown until then, gone after.
     each(document.querySelectorAll('[data-until]'), function (el) {
       var until = Date.parse(el.getAttribute('data-until'));
       if (until && Date.now() < until) { el.hidden = false; }
@@ -175,93 +162,175 @@
         });
       }
     });
-
-    // Light falling like snow, behind the words. It is the mirror ball's own light (the same soft dots, cream and
-    // pink, never blue), small, slow and few. It only moves while that part of the page is on screen.
-    var snow = document.getElementById('snow');
-    if (!snow || REDUCED || !snow.getContext || !('IntersectionObserver' in window)) { return; }
-    var host = snow.parentNode;
-    var g = snow.getContext('2d');
-    var flakes = [], sw = 1, sh = 1, sk = 1, sraf = 0, slast = 0, seen = false;
-    var TINTS = ['255,246,240', '255,246,240', '255,246,240', '255,217,224', '255,157,176'];
-    var dots = TINTS.map(function (rgb) {
-      var c = document.createElement('canvas');
-      c.width = c.height = 32;
-      var cg = c.getContext('2d');
-      var grad = cg.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(' + rgb + ',1)');
-      grad.addColorStop(0.28, 'rgba(' + rgb + ',0.75)');
-      grad.addColorStop(1, 'rgba(' + rgb + ',0)');
-      cg.fillStyle = grad;
-      cg.fillRect(0, 0, 32, 32);
-      return c;
-    });
-    var seed = 20270129;
-    function rnd() {                                // fixed seed: the same snowfall every visit
-      seed = (seed + 0x6D2B79F5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    }
-    function sizeSnow() {
-      var box = host.getBoundingClientRect();
-      var w = Math.max(1, Math.round(box.width));
-      var h = Math.max(1, Math.round(box.height));
-      var k = Math.min(window.devicePixelRatio || 1, 1.5);
-      if (w === sw && h === sh && k === sk && flakes.length) { return; }      // same size: leave the picture alone
-      sw = w; sh = h; sk = k;
-      snow.width = Math.round(sw * sk);
-      snow.height = Math.round(sh * sk);
-      var want = Math.max(34, Math.min(120, Math.round(sw * sh / 11000)));
-      while (flakes.length < want) {
-        var depth = rnd();                          // 0 = far (small, slow, dim), 1 = near
-        flakes.push({ x: rnd(), y: rnd(), r: 0.9 + depth * 2.3, v: 14 + depth * 30, a: 0.22 + depth * 0.58,
-          sway: 6 + rnd() * 16, f: 0.25 + rnd() * 0.5, p: rnd() * TAU, tint: Math.floor(rnd() * TINTS.length) });
-      }
-      flakes.length = want;
-    }
-    function snowFrame(now) {
-      sraf = 0;
-      if (!seen || document.hidden) { return; }
-      var t = now / 1000;
-      var dt = Math.min(0.05, Math.max(0.001, t - slast));
-      slast = t;
-      g.setTransform(sk, 0, 0, sk, 0, 0);
-      g.clearRect(0, 0, sw, sh);
-      g.globalCompositeOperation = 'lighter';
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.v * dt / sh;
-        if (f.y > 1.04) { f.y = -0.04; f.x = rnd(); }
-        var x = f.x * sw + Math.sin(t * f.f + f.p) * f.sway;
-        var y = f.y * sh;
-        var size = f.r * 4;
-        g.globalAlpha = f.a * (0.82 + 0.18 * Math.sin(t * 1.7 + f.p));
-        g.drawImage(dots[f.tint], x - size / 2, y - size / 2, size, size);
-      }
-      g.globalAlpha = 1;
-      g.globalCompositeOperation = 'source-over';
-      sraf = window.requestAnimationFrame(snowFrame);
-    }
-    function snowGo() {
-      if (sraf || !seen || document.hidden) { return; }
-      slast = performance.now() / 1000;
-      sraf = window.requestAnimationFrame(snowFrame);
-    }
-    sizeSnow();
-    new IntersectionObserver(function (entries) {
-      seen = entries[entries.length - 1].isIntersecting;
-      if (seen) { snowGo(); }
-    }, { threshold: 0 }).observe(host);
-    document.addEventListener('visibilitychange', snowGo);
-    var snowResize = 0;
-    window.addEventListener('resize', function () {
-      if (snowResize) { return; }
-      snowResize = window.requestAnimationFrame(function () { snowResize = 0; sizeSnow(); });
-    });
   })(); } catch (err) {
     // The show's extras are extra: every link still works without them. Said in the console so a check sees it.
     if (window.console && console.error) { console.error('Ruby site: the show extras stopped early', err); }
+  }
+
+  /* ------------------------------------------------------------------------------------------------------------
+     1c. RubyFest (2026-12-24): the wall of posters and the film.
+         The wall: the poster in front of you is lit, the others wait in red light. On a phone that is the one
+         you have swiped to; with a mouse, the one you point at; and the light moves along the wall as it scrolls
+         (the first poster at the start, the last at the end).
+         The film plays, silent, while it is on screen and stops when it is not.
+         All of it is extra: with no script every poster is lit, the wall still swipes, and the film has the
+         browser's own controls.
+     ------------------------------------------------------------------------------------------------------------ */
+  try { (function theFest() {
+    // A mouse and no touch screen: the wall gets two arrows. A finger swipes it.
+    var MOUSE = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) &&
+      !(navigator.maxTouchPoints > 0);
+
+    each(document.querySelectorAll('[data-wall]'), function (wall) {
+      var row = wall.querySelector('.wall__row');
+      var posters = row ? row.querySelectorAll('.poster') : [];
+      var marks = wall.querySelector('.wall__dots');
+      var steps = wall.querySelectorAll('[data-wall-step]');
+      var n = posters.length;
+      if (!row || n < 2) { return; }
+
+      var current = 0;
+      var lit = false;                              // the light comes on when the wall scrolls into view
+      var pointing = false, px = 0, py = 0;         // a mouse is over the wall, and where
+      var ticking = false;
+      var bars = [];
+      if (marks) {
+        each(posters, function () {
+          var bar = document.createElement('span');
+          marks.appendChild(bar);
+          bars.push(bar);
+        });
+      }
+
+      function room() { return Math.max(0, row.scrollWidth - row.clientWidth); }     // how far the wall can scroll
+
+      function light(i) {
+        current = i;
+        each(posters, function (poster, k) { poster.classList.toggle('is-front', lit && k === i); });
+        bars.forEach(function (bar, k) { bar.classList.toggle('is-front', k === i); });
+        each(steps, function (btn) {
+          var to = i + Number(btn.getAttribute('data-wall-step'));
+          btn.disabled = to < 0 || to > n - 1;
+        });
+      }
+
+      function fromScroll() {
+        ticking = false;
+        if (pointing) {                             // the posters moved under a mouse that stayed where it was
+          var under = document.elementFromPoint(px, py);
+          each(posters, function (poster, k) { if (under && poster.contains(under)) { light(k); } });
+          return;
+        }
+        if (row.contains(document.activeElement)) { return; }      // a poster reached with the keyboard stays lit
+        var max = room();
+        if (max < 4) { return; }
+        light(Math.round(clamp01(row.scrollLeft / max) * (n - 1)));
+      }
+      row.addEventListener('scroll', function () {
+        if (ticking) { return; }
+        ticking = true;
+        window.requestAnimationFrame(fromScroll);
+      }, { passive: true });
+
+      each(posters, function (poster, i) {
+        var link = poster.querySelector('a');
+        poster.addEventListener('pointerenter', function (ev) {
+          if (ev.pointerType !== 'mouse') { return; }
+          pointing = true;
+          light(i);
+        });
+        if (link) { link.addEventListener('focus', function () { light(i); }); }
+      });
+      row.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType === 'mouse') { px = ev.clientX; py = ev.clientY; }
+      }, { passive: true });
+      row.addEventListener('pointerleave', function () { pointing = false; });
+
+      // The two arrows (a mouse has no sideways swipe): one poster on. The scroll itself moves the light there.
+      function go(by) {
+        var to = Math.max(0, Math.min(n - 1, current + by));
+        var max = room();
+        pointing = false;
+        if (max < 4) { light(to); return; }
+        var left = max * to / (n - 1);
+        if (Math.abs(left - row.scrollLeft) < 2) { light(to); return; }
+        if (row.scrollTo) { row.scrollTo({ left: left, behavior: REDUCED ? 'auto' : 'smooth' }); } else { row.scrollLeft = left; }
+      }
+      each(steps, function (btn) {
+        btn.addEventListener('click', function () { go(Number(btn.getAttribute('data-wall-step'))); });
+      });
+      function fit() {
+        var show = MOUSE && room() >= 4;
+        each(steps, function (btn) { btn.hidden = !show; });
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      wall.classList.add('is-on');
+      light(0);
+      fromScroll();                                 // a page that comes back already scrolled along the wall
+      if (REDUCED || !('IntersectionObserver' in window)) { lit = true; light(current); return; }
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) { return; }
+        seen.disconnect();
+        lit = true;
+        light(current);
+      }, { threshold: 0.3 });
+      seen.observe(row);
+    });
+
+    each(document.querySelectorAll('[data-film]'), function (film) {
+      var video = film.querySelector('video');
+      var btn = film.querySelector('.film__toggle');
+      if (!video || !btn || !video.play) { return; }
+
+      var start = parseFloat(film.getAttribute('data-start')) || 0;   // its first run begins on the still it shows
+      var begun = false, broken = false, userPaused = false, inView = false;
+      var saver = !!(navigator.connection && navigator.connection.saveData);
+      var byItself = !REDUCED && !saver && ('IntersectionObserver' in window);
+
+      function show(playing) {
+        film.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film');
+      }
+      function play() {
+        if (broken) { return; }
+        if (!begun) {
+          begun = true;
+          if (start) {
+            var seek = function () { try { video.currentTime = start; } catch (err) { /* it plays from the top */ } };
+            if (video.readyState >= 1) { seek(); } else { video.addEventListener('loadedmetadata', seek, { once: true }); }
+          }
+        }
+        var playing = video.play();
+        // A phone in Low Power Mode won't start video by itself: the play mark stays, and a tap on it is allowed.
+        if (playing && playing.catch) { playing.catch(function () { show(false); }); }
+      }
+      function toggle() {
+        if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
+      }
+
+      video.removeAttribute('controls');            // the round mark takes over from the browser's own controls
+      btn.hidden = false;
+      video.addEventListener('playing', function () { show(true); });
+      video.addEventListener('pause', function () { show(false); });
+      each(video.querySelectorAll('source'), function (source) {
+        source.addEventListener('error', function () { broken = true; btn.hidden = true; });
+      });
+      btn.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+
+      if (!byItself) { return; }                    // less motion or data saver: it waits for a tap
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) { if (!userPaused) { play(); } } else if (!video.paused) { video.pause(); }
+      }, { threshold: 0.5 }).observe(video);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { if (!video.paused) { video.pause(); } } else if (inView && !userPaused) { play(); }
+      });
+    });
+  })(); } catch (err) {
+    if (window.console && console.error) { console.error('Ruby site: the RubyFest extras stopped early', err); }
   }
 
   /* ------------------------------------------------------------------------------------------------------------

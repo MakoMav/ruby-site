@@ -1,4 +1,4 @@
-/* Ruby site prototype. Plain CSS, no build step.
+/* Ruby site. Plain CSS, no build step.
    The look: the Cove at night. Red is the constant; purple is the second color.
    Type: Monoton for the word RUBY, Notable for headlines (Arial Black stands in until the font file is added),
    plain system text for everything small. Fonts load from media/fonts.css, written by build.py.
@@ -7,7 +7,8 @@
    iPhone it is the phone's own heaviest face (San Francisco Black), which at 115% runs exactly as wide as Arial
    Black (measured: 306 and 308 px for the same line); on Android, Roboto Black.
    The show (2026-12-22): while a show is on sale the page's <html> carries data-show-ends, and that switches on the
-   bar across the top (.marquee) and everything marked data-show-live. Without it they are hidden. */
+   bar across the top (.marquee) and everything marked data-show-live. Without it they are hidden.
+   RubyFest (2026-12-24): one lasting part of the page (.fest); the upcoming night sits inside it (.winter). */
 
 :root {
   --ink: #0a0306;
@@ -125,11 +126,31 @@ html[data-show-ends] .top { top: var(--bar); padding-top: 10px; }
 .top__nav a:hover, .top__nav a:focus-visible {
   opacity: 1; text-decoration: underline; text-decoration-color: var(--hot); text-underline-offset: 7px;
 }
+/* Ruby's own pages (2026-12-22): three small marks. Beside the menu on a wide screen; on a phone, a row of their
+   own under it, on the right, across from the mirror ball. Each one is a 44 px tap. */
+.top__nav { margin-left: auto; }
+.top__social { display: flex; align-items: center; margin-right: -12px; }
+.top__social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--cream); opacity: 0.86; }
+.top__social svg { width: 21px; height: 21px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.top__social .dot { fill: currentColor; stroke: none; }
+.top__social a:focus-visible { opacity: 1; color: var(--hot); }
+@media (hover: hover) { .top__social a:hover { opacity: 1; color: var(--hot); } }
 @media (max-width: 560px) {
+  .top { flex-wrap: wrap; row-gap: 0; }
   .top__mark { display: none; }
   .top__nav { width: 100%; justify-content: space-between; gap: 6px; font-size: 10.5px; letter-spacing: 0.12em; }
+  .top__social { width: 100%; justify-content: flex-end; margin-top: -2px; }
 }
 @media (max-width: 360px) { .top__nav { font-size: 9.5px; letter-spacing: 0.06em; } }
+/* RubyFest in the menu (2026-12-24): a sixth word only where six fit beside the three marks. */
+@media (max-width: 899px) { .top__wide { display: none; } }
+/* 561 to about 640 px wide (small tablets, narrow windows): the mark, the menu and the three marks don't fit one row,
+   so the mark steps out a little before the row breaks in two. */
+@media (max-width: 660px) { .top__mark { display: none; } }
+/* The bar's empty stretches let a touch through to the room under it: on a phone its second row lies over the top of
+   the mirror ball, and a flick that starts there has to reach the ball. Only the links take a touch. */
+.top { pointer-events: none; }
+.top a { pointer-events: auto; }
 
 /* ---------- the room ---------- */
 
@@ -282,12 +303,7 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }   
 
 .listen {
   position: relative; overflow: hidden; padding: clamp(76px, 12vw, 150px) 0;
-  background:
-    radial-gradient(120% 90% at 88% 42%, rgba(183, 10, 41, 0.42), rgba(183, 10, 41, 0) 60%),
-    linear-gradient(180deg, #070103 0%, var(--wine) 62%, #1a050c 100%);
-}
-html[data-show-ends] .listen {                  /* with the Winter part right above: no hard line where the red glow starts */
-  background:
+  background:                                   /* the RubyFest part is right above: no hard line where the red glow starts */
     linear-gradient(180deg, #070103 0, rgba(7, 1, 3, 0) 170px),
     radial-gradient(120% 90% at 88% 42%, rgba(183, 10, 41, 0.42), rgba(183, 10, 41, 0) 60%),
     linear-gradient(180deg, #070103 0%, var(--wine) 62%, #1a050c 100%);
@@ -299,6 +315,14 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
 .title--song span { display: block; white-space: nowrap; }
 @media (min-width: 860px) { .title--song { font-size: clamp(34px, 6.6vw, 100px); } }
 .title__hollow { color: transparent; -webkit-text-stroke: 1.5px var(--hot); }
+.title--ask { font-size: clamp(30px, 8.6vw, 84px); line-height: 1.0; }      /* the question the part asks */
+.title--ask span { display: block; }
+@media (min-width: 860px) { .title--ask { font-size: clamp(30px, 5.2vw, 84px); } }
+.listen .say--big { margin-top: clamp(18px, 2.4vw, 28px); }
+.listen__how { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--dust); }
+/* The word RUBY inside a headline, in the sign's own letters. */
+.rubyword { font-family: var(--sign); font-weight: 400; font-size: 1.7em; line-height: 0.82; letter-spacing: 0.03em; white-space: nowrap; vertical-align: -0.06em; color: var(--hot); text-shadow: 0 0 26px rgba(255, 47, 87, 0.6), 0 0 70px rgba(183, 10, 41, 0.55); }
+.title--world { line-height: 1.14; }
 .listen__go { margin: 28px 0 0; }   /* the Pre-order button (only there with a PREORDER_LINK in site/show.txt) */
 @supports not (-webkit-text-stroke: 1px red) { .title__hollow { color: var(--hot); } }
 /* On a phone the headline is the phone's own heavy face (see the top of this file). San Francisco is drawn from
@@ -452,6 +476,7 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
 }
 .facts dt { font: 700 11px/1.3 var(--text); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dust); }
 .facts dd { font-weight: 600; }
+.facts__small { display: block; font-weight: 400; font-size: 14px; color: var(--dust); margin-top: 2px; }   /* the Next show row's second line */
 .facts a, .foot a { color: var(--blush); text-decoration-color: var(--hot); text-underline-offset: 4px; }
 
 /* ---------- last word and footer ---------- */
@@ -512,7 +537,30 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
 .band__role { font-weight: 400; color: var(--dust); margin: 0 6px 0 4px; }
 
 /* The booking page: no room above it, so leave space for the fixed top bar. */
-.booking { padding-top: calc(120px + var(--bar)); }
+.booking { padding-top: clamp(40px, 6vw, 70px); }
+/* The booking page, made again 2026-12-24: a picture and big type lead, no tables. */
+.book { position: relative; overflow: hidden; display: grid; align-items: end; min-height: min(88vh, 780px); padding: 110px 0 clamp(40px, 6vw, 72px); }
+.book__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.book::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 1, 2, 0.6) 0, rgba(5, 1, 2, 0.08) 32%, rgba(5, 1, 2, 0.5) 62%, var(--ink) 100%); }
+.book__words { position: relative; z-index: 1; width: 100%; }
+.book__credit { position: absolute; z-index: 1; right: 16px; top: 74px; }
+.book__say { margin-top: 18px; font-size: clamp(18px, 2.5vw, 26px); line-height: 1.35; max-width: 26em; color: var(--cream); }
+.book__go { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.book__more, .book__mail a, .book__follow a { color: var(--blush); text-decoration-color: var(--hot); text-underline-offset: 4px; }
+.nums { display: grid; gap: 22px 40px; margin-top: 26px; }
+@media (min-width: 700px) { .nums { grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px 64px; } }
+.num b { display: block; font: 400 clamp(60px, 15vw, 128px)/0.92 var(--display); color: var(--hot); text-shadow: 0 0 44px rgba(255, 47, 87, 0.4); }
+.num span { display: block; margin-top: 8px; font-weight: 600; color: var(--cream); }
+.pics { list-style: none; margin: clamp(30px, 5vw, 54px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pics img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }   /* height: auto, or the picture's own height wins */
+.pics__credit { margin-top: 8px; }
+.nights { list-style: none; margin: 22px 0 0; padding: 0; }
+.nights li { padding: 12px 0; font: 400 clamp(22px, 5.6vw, 58px)/1.06 var(--display); text-transform: uppercase; color: var(--cream); }
+.nights li span { display: block; margin-top: 6px; font: 700 12px/1.4 var(--text); letter-spacing: 0.2em; color: var(--dust); }
+.nights__fest { color: var(--hot) !important; text-shadow: 0 0 40px rgba(255, 47, 87, 0.35); }
+.nights__fest span { text-shadow: none; }
+.book__mail { margin-top: 18px; font-size: clamp(18px, 4.6vw, 34px); font-weight: 700; overflow-wrap: anywhere; }
+.book__follow { margin-top: 16px; }
 .booking .minor { margin-top: 44px; }
 .plain .top { background: rgba(10, 3, 6, 0.9); }
 
@@ -584,75 +632,236 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
 }
 .cta:active { transform: translateY(1px); }
 
-/* ---------- Winter Ruby Fest (2026-12-22) ----------
-   It starts outside, in the dark, with light falling like snow (app.js), and warms up as it goes down the page:
-   "On January 29, the world moves indoors." Ends on the same near black the Listen part starts on. */
+/* ---------- RubyFest (2026-12-24: the fourth go at this part) ----------
+   One lasting part of the page, with the next RubyFest inside it.
+   .winter  the upcoming night, only while a show is on sale: its posters as a wall to swipe, then the headline, the
+            one line, Tickets, the date and the room.
+   .day     what RubyFest is, shown: the film of last July's, and what people said after it. This stays.
+   Behind the top: the crowd's raised hands that night, in the page's own red light and kept dark. The page stays
+   near black; the colour is on the posters and in the film.
+   The light is the page's own idea (the room at the top): the poster in front of you is lit, the others wait in red
+   light. No falling light, no countdown, no table, no row of outlined buttons. The strong red is on three things
+   only: the date in its box, the first line of the headline, and the Tickets button. */
 
-.winter {
-  position: relative; isolation: isolate; overflow: hidden;
-  padding: clamp(84px, 12vw, 160px) 0 clamp(80px, 11vw, 150px);
-  background:
-    radial-gradient(80% 46% at 74% 62%, rgba(183, 10, 41, 0.36), rgba(183, 10, 41, 0) 66%),
-    radial-gradient(60% 24% at 10% 72%, rgba(122, 32, 164, 0.15), rgba(122, 32, 164, 0) 70%),
-    linear-gradient(180deg, #070103 0%, var(--pitch) 22%, #0d0307 64%, #070103 100%);
+.fest {
+  position: relative; isolation: isolate; background: #070103;
+  padding: 0 0 clamp(84px, 12vw, 160px);
+  /* where the page's column starts, so the first poster lines up with the words under it on a wide screen */
+  --edge: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+  --back-top: -50px;                            /* with no show: the hands are behind the first headline */
 }
-.winter__snow {
-  position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 62%, rgba(0, 0, 0, 0) 88%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 62%, rgba(0, 0, 0, 0) 88%);
+html[data-show-ends] .fest { --back-top: clamp(300px, 230px + 26vw, 400px); }   /* with one: they reach up under the posters */
+/* The picture keeps its shape and is never stretched past its own size by much. Its edges fade into the page, so
+   there is no frame: only the hands, in the dark. */
+.fest__back {
+  position: absolute; z-index: -1; left: 0; right: 0; top: var(--back-top); height: clamp(750px, 97.5vw, 1300px);
+  overflow: hidden; pointer-events: none;
 }
-.winter__grid { display: grid; gap: 40px; grid-template-areas: "head" "poster" "info"; }
-.winter__head { grid-area: head; container-type: inline-size; }
-.winter__poster { grid-area: poster; }
-.winter__info { grid-area: info; }
+.fest__back img {
+  position: absolute; left: 50%; top: 0; width: clamp(600px, 78vw, 1040px); max-width: none; height: auto;
+  transform: translateX(-50%);
+  filter: grayscale(1) sepia(1) hue-rotate(-42deg) saturate(3.6) brightness(0.5) contrast(1.15); opacity: 0.7;
+  -webkit-mask-image: radial-gradient(closest-side ellipse at 50% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(closest-side ellipse at 50% 40%, #000 40%, transparent 100%);
+}
+@media (min-width: 900px) {                     /* a wide screen: smaller, and under the first posters, behind the headline */
+  .fest__back img { left: var(--edge); width: clamp(620px, 52vw, 820px); transform: translateX(-12%); opacity: 0.6; }
+}
+
+/* the upcoming night */
+.winter { position: relative; scroll-margin-top: var(--bar); }
+
+/* The wall of posters. One row that swipes; on a phone one poster fills most of the screen and the next one shows
+   at the edge. Every poster keeps its own shape (4:5) and is placed as it was made. */
+.wall__row {
+  display: flex; gap: clamp(10px, 1.4vw, 18px); margin: 0; list-style: none;
+  /* The space above and below is the row's own, so the lit poster's glow is never cut off: the row reaches down
+     under the line of marks below it (which lets a swipe through). */
+  padding: clamp(60px, 5.4vw, 84px) var(--edge) 110px; margin-bottom: -80px;
+  overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--edge);
+  scrollbar-width: none;
+}
+.wall__row::-webkit-scrollbar { display: none; }
+.poster { flex: 0 0 auto; width: min(80vw, 62vh); scroll-snap-align: start; }
+@media (min-width: 600px) {                     /* more than one poster fits: it scrolls freely, nothing snaps */
+  .wall__row { scroll-snap-type: none; }
+  .poster { width: min(62vh, clamp(280px, 26vw, 400px)); }
+}
+/* The light is on the picture; the lift, the thin edge and the glow are on the link around it. Kept apart on
+   purpose: with the glow on the picture itself, Safari on an iPhone left a hard-edged red block under the row after
+   a swipe (a glow reaches outside its box, and Safari cuts a box that is changing its light to the box's own size). */
+.poster a {
+  display: block; position: relative; top: 0; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 0 1px rgba(246, 238, 228, 0.07);
+  transition: top 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.7s ease;
+}
+.poster a:focus-visible { outline-offset: 4px; }
+.poster img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #0b0306;
+  filter: grayscale(0) sepia(0) hue-rotate(0deg) saturate(1) brightness(1) contrast(1);
+  transition: filter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* app.js (1c) adds .is-on to the wall once it runs, and .is-front to the poster in front. Until then, and with no
+   script, every poster is simply lit. */
+.js .wall.is-on .poster:not(.is-front) img {
+  filter: grayscale(1) sepia(1) hue-rotate(-42deg) saturate(3.6) brightness(0.42) contrast(1.15);
+}
+.wall.is-on .poster.is-front a {
+  top: -6px;
+  box-shadow: 0 0 0 1px rgba(246, 238, 228, 0.16), 0 22px 80px rgba(255, 47, 87, 0.26);
+}
+
+/* under the wall: which poster is lit (one short line each), who took the photos, and two arrows for a mouse */
+.wall__foot {
+  position: relative; z-index: 1; pointer-events: none;
+  display: flex; align-items: center; gap: 12px 18px; min-height: 44px; padding: 0 var(--edge);
+}
+.wall__foot button { pointer-events: auto; }
+.wall__dots { display: flex; align-items: center; gap: 6px; }
+.wall__dots:empty { display: none; }
+.wall__dots span { width: 16px; height: 2px; background: rgba(246, 238, 228, 0.28); transition: width 0.3s ease, background-color 0.3s ease; }
+.wall__dots span.is-front { width: 30px; background: var(--cream); }
+.wall__foot .credit { margin-left: auto; }
+.wall__steps { display: flex; gap: 8px; }
+.wall__step {
+  -webkit-appearance: none; appearance: none; cursor: pointer; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  color: var(--cream); background: rgba(10, 3, 6, 0.5); border: 1px solid rgba(246, 238, 228, 0.34);
+}
+.wall__step[hidden] { display: none; }
+.wall__step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wall__step:disabled { opacity: 0.32; cursor: default; }
+.wall__step:focus-visible { border-color: var(--hot); color: #fff; }
+@media (hover: hover) { .wall__step:not(:disabled):hover { border-color: var(--hot); color: #fff; } }
+
+/* the words under the wall: the headline, the one line and Tickets; beside them on a wide screen, the facts */
+.winter__words {
+  max-width: var(--max); margin: 0 auto; padding: clamp(22px, 3.6vw, 40px) var(--pad) 0;
+  display: grid; gap: clamp(42px, 6vw, 60px);
+}
+.winter__lead { container-type: inline-size; }
 @media (min-width: 900px) {
-  .winter__grid {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); row-gap: 44px;
-    grid-template-areas: "head poster" "info poster"; align-items: start;
-  }
-  .winter__poster { align-self: center; }
+  .winter__words { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(48px, 7vw, 110px); align-items: start; }
+  .winter__facts { padding-top: 25px; }         /* the date box sits level with the headline's first line */
 }
+.fest__label { font: 700 11px/1 var(--text); letter-spacing: 0.26em; text-transform: uppercase; color: var(--dust); margin: 0 0 14px; }
 
-.winter__count { color: var(--dust); }
 /* Sized from the column it sits in, so "On January 29," always stays on one line. */
-.winter__title { font-size: clamp(26px, 6.2vw, 58px); text-wrap: wrap; }
-@supports (font-size: 1cqw) { .winter__title { font-size: clamp(26px, 8.9cqw, 62px); } }
-.winter__title span { display: block; color: var(--hot); text-shadow: 0 0 40px rgba(255, 47, 87, 0.45); text-wrap: balance; }
-.winter__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 32px; }
-.winter__early { font: 700 11px/1.3 var(--text); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blush); }
+.winter__title { font-size: clamp(26px, 6.2vw, 58px); text-wrap: wrap; margin-top: 0; color: var(--hot); }
+@supports (font-size: 1cqw) { .winter__title { font-size: clamp(26px, 8.9cqw, 60px); } }
+.winter__title span { display: block; color: var(--cream); text-wrap: balance; }
+.winter__say { font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--text); max-width: 31em; margin-top: 16px; color: rgba(246, 238, 228, 0.93); }
+.winter__title + .winter__say { margin-top: clamp(20px, 2.4vw, 28px); }
+.winter__say a { text-decoration-color: var(--hot); text-underline-offset: 4px; }   /* a name in the sentence that is a tap (Amoi's Instagram) */
+.winter__buy { display: grid; justify-items: start; gap: 12px; margin-top: clamp(28px, 3.4vw, 38px); }
+.winter__early { font: 500 14.5px/1.45 var(--text); color: var(--blush); }
 .winter__early[hidden] { display: none; }
 
-.winter__poster {
-  position: relative; display: block; justify-self: center; width: 100%; max-width: 520px; text-decoration: none;
+/* The facts, set like the foot of the flyers: the date in its red box, the room in the headline face. */
+.bill__when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.bill__date, .bill__time, .bill__where {
+  font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; line-height: 1;
 }
-.winter__poster img {
-  width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--wine);
-  box-shadow: 0 0 0 1px rgba(246, 238, 228, 0.12), 0 34px 90px rgba(0, 0, 0, 0.7), 0 0 90px rgba(255, 47, 87, 0.2);
-  transition: filter 1.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease, transform 0.4s ease;
+.bill__date {
+  font-size: clamp(17px, 1.9vw, 21px); letter-spacing: 0.04em; white-space: nowrap;
+  color: #fff; background: var(--ruby); padding: 10px 11px 9px; text-decoration: none;
 }
-.winter__poster:focus-visible img {
-  transform: translateY(-4px);
-  box-shadow: 0 0 0 1px rgba(246, 238, 228, 0.2), 0 40px 100px rgba(0, 0, 0, 0.75), 0 0 110px rgba(255, 47, 87, 0.36);
-}
+.bill__time { font-size: clamp(13.5px, 1.5vw, 16px); letter-spacing: 0.06em; }
+.bill__where { font-size: clamp(22px, 2.7vw, 31px); line-height: 1.08; margin-top: 16px; }
+.bill__where a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: rgba(246, 238, 228, 0.3); text-underline-offset: 6px; }
+.bill__small { color: var(--dust); font-size: 14.5px; line-height: 1.45; margin-top: 8px; }
 @media (hover: hover) {
-  .winter__poster:hover img {
-    transform: translateY(-4px);
-    box-shadow: 0 0 0 1px rgba(246, 238, 228, 0.2), 0 40px 100px rgba(0, 0, 0, 0.75), 0 0 110px rgba(255, 47, 87, 0.36);
-  }
+  .bill__date:hover { background: #d40f35; }
+  .bill__where a:hover { text-decoration-color: var(--hot); }
 }
-.winter__poster.is-done img { transition: box-shadow 0.4s ease, transform 0.4s ease; }   /* lit: keep the hover lift smooth */
-.winter__poster .credit { display: block; margin-top: 10px; }
 
-.winter__info .facts { margin-top: 0; }
-.facts__small { display: block; font-weight: 400; font-size: 14px; color: var(--dust); margin-top: 2px; }
-.winter__more { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.winter__note { font-size: 13.5px; line-height: 1.5; color: var(--dust); max-width: 34em; margin-top: 22px; }
-.nowrap { white-space: nowrap; }
+.winter__more { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 12px; font: 600 14.5px/1 var(--text); }
+.winter__more a, .winter__more button {
+  -webkit-appearance: none; appearance: none; background: none; border: 0; margin: 0; padding: 15px 0; cursor: pointer;
+  font: inherit; color: var(--blush); white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--hot); text-underline-offset: 5px;
+}
+@media (hover: hover) { .winter__more a:hover, .winter__more button:hover { color: #fff; } }
+.winter__note { font-size: 13.5px; line-height: 1.55; color: var(--dust); max-width: 36em; margin-top: 12px; }
+.winter__more + .winter__note { margin-top: 18px; }
 .winter__note a { color: var(--blush); text-decoration-color: var(--hot); text-underline-offset: 4px; white-space: nowrap; }
-.winter .say a { text-decoration-color: var(--hot); text-underline-offset: 4px; }
-@media (max-width: 520px) {
-  .winter__buy .cta { width: 100%; }
-  .winter__more .ghost { flex: 1 1 auto; justify-content: center; text-align: center; }
+/* A note's only link gets a taller touch area (an inline link's padding moves nothing on the page). Where a note has
+   two links they keep to their own lines, so one never lies over the other. */
+.winter__note a:only-of-type { padding: 12px 0; }
+@media (max-width: 520px) { .winter__buy .cta { width: 100%; } }
+
+/* what RubyFest is, shown */
+.day {
+  max-width: var(--max); margin: 0 auto; padding: clamp(60px, 9vw, 120px) var(--pad) 0;
+  display: grid; gap: clamp(26px, 4.4vw, 40px);
+}
+.winter + .day { padding-top: clamp(92px, 14vw, 180px); }
+.day__title { margin-top: 0; font-size: clamp(25px, 6.6vw, 52px); }
+.day__title span {                              /* the second half of his sentence, in the plain face */
+  display: block; margin-top: 0.55em; max-width: 24em;
+  font: 500 clamp(17px, 2.2vw, 22px)/1.35 var(--text); letter-spacing: 0; text-transform: none;
+  color: rgba(246, 238, 228, 0.9); text-wrap: balance;
+}
+
+/* The film: edge to edge on a phone, beside the words on a wide screen. It keeps its own shape (4:5). */
+.film { margin: 0 calc(var(--pad) * -1); }
+.film__frame { position: relative; background: #000; box-shadow: 0 30px 90px rgba(183, 10, 41, 0.3); }
+.film__video { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
+.js .film__video { cursor: pointer; }
+.film__credit { padding: 9px var(--pad) 0; }
+/* The round mark: play, large and in the middle, until the film runs; then pause, small, bottom left (the film's
+   own credits are bottom right). */
+.film__toggle {
+  -webkit-appearance: none; appearance: none; cursor: pointer; display: grid; place-items: center; padding: 0;
+  position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%;
+  color: #fff; background: rgba(10, 3, 6, 0.55); border: 1px solid rgba(246, 238, 228, 0.6);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.film__toggle[hidden] { display: none; }
+.film__toggle svg { width: 30px; height: 30px; fill: currentColor; }
+.film__pause { display: none; }
+.film.is-playing .film__toggle {
+  left: 12px; top: auto; bottom: 12px; width: 44px; height: 44px; margin: 0; opacity: 0.74;
+  border-color: rgba(246, 238, 228, 0.4);
+}
+.film.is-playing .film__toggle svg { width: 18px; height: 18px; }
+.film.is-playing .film__play { display: none; }
+.film.is-playing .film__pause { display: block; }
+.film__toggle:focus-visible { opacity: 1; border-color: var(--hot); }
+@media (hover: hover) { .film__toggle:hover { opacity: 1; border-color: var(--hot); } }
+@media (min-width: 600px) and (max-width: 899px) {
+  .film { margin: 0; max-width: 520px; }
+  .film__credit { padding: 9px 0 0; }
+}
+
+/* What people said after it, in their words. */
+.said__ask { font: 500 clamp(15px, 1.7vw, 18px)/1.4 var(--text); color: var(--dust); }
+.said__all { display: grid; gap: clamp(10px, 1.5vw, 15px); margin-top: clamp(14px, 1.8vw, 20px); }
+.said__all li {
+  font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase;
+  font-size: clamp(26px, 7.4vw, 48px); line-height: 1.04; letter-spacing: 0.005em; text-wrap: balance;
+}
+.js .said__all li:nth-child(2) { transition-delay: 0.1s; }
+.js .said__all li:nth-child(3) { transition-delay: 0.2s; }
+.js .said__all li:nth-child(4) { transition-delay: 0.3s; }
+
+@media (min-width: 900px) {
+  .day {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(48px, 7vw, 110px);
+    row-gap: clamp(30px, 4vw, 46px); align-items: center;
+  }
+  .film { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .film__credit { padding: 9px 0 0; }
+  .day__title { grid-column: 2; grid-row: 1; align-self: end; }
+  .said { grid-column: 2; grid-row: 2; align-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {       /* less motion: every poster lit and still */
+  .js .wall.is-on .poster:not(.is-front) img { filter: none; }
+  .wall.is-on .poster.is-front a { top: 0; }
+  .poster a, .poster img, .wall__dots span { transition: none; }
+  .js .said__all li { transition-delay: 0s; }
 }
 
 /* ---------- small links added for "being a fan is easy" (2026-12-22) ---------- */
@@ -681,11 +890,59 @@ html[data-show-ends] .listen {                  /* with the Winter part right ab
 .lost__go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta, .marquee__go, .winter__poster img { transition: none; }
-  .winter__poster:hover img { transform: none; }
+  .cta, .marquee__go { transition: none; }
 }
 
-/* ---------- Review fixes, 2026-12-22 (the reviewer agent's measurements) ----------
+/* ---------- the links page (2026-12-22): one address for a bio, every place Ruby lives one tap away ----------
+   Set like the Shows list: big names in the headline face, a thin line between, the whole row is the tap. The
+   show's row comes first and carries the two red things: the date box and Tickets. */
+
+.links {
+  min-height: 100vh; min-height: 100svh; display: grid; align-content: start; justify-items: center; text-align: left;
+  padding: calc(38px + env(safe-area-inset-top, 0px)) var(--pad) calc(60px + env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(95% 44% at 50% 0%, rgba(183, 10, 41, 0.32), rgba(183, 10, 41, 0) 72%), var(--pitch);
+}
+.links__name { font: 700 12px/1 var(--text); letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.92; }
+.links__mark { font-size: clamp(66px, 23vw, 120px); font-weight: 400; margin-top: 12px; }
+.links__list { width: 100%; max-width: 540px; margin-top: clamp(30px, 7vw, 48px); border-top: 1px solid var(--line); }
+.link {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 16px;
+  min-height: 68px; padding: 16px 30px 16px 2px; border-bottom: 1px solid var(--line); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.link__what {
+  grid-column: 1; font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase;
+  font-size: clamp(19px, 5.4vw, 25px); line-height: 1.06;
+}
+.link__sub { grid-column: 1; color: var(--dust); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.link::after {                                  /* a small arrowhead at the row's end */
+  content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -5px;
+  border-top: 2px solid var(--rose); border-right: 2px solid var(--rose); transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.link:focus-visible .link__what, .link:active .link__what { color: #fff; }
+@media (hover: hover) {
+  .link:hover .link__what { color: #fff; }
+  .link:hover::after { transform: translateX(4px) rotate(45deg); }
+}
+.link--show { padding-right: 2px; padding-top: 20px; padding-bottom: 20px; }
+.link--show::after { content: none; }
+.link__date {
+  grid-column: 1; justify-self: start; white-space: nowrap;
+  font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; font-size: 15px; line-height: 1;
+  letter-spacing: 0.04em; color: #fff; background: var(--ruby); padding: 9px 10px 8px;
+}
+.link--show .link__what { grid-column: 1 / -1; margin-top: 12px; }
+.link--show .link__sub { grid-column: 1 / -1; }
+.link__go {
+  grid-column: 2; grid-row: 1; white-space: nowrap;
+  font: 700 12px/1 var(--text); letter-spacing: 0.2em; text-transform: uppercase; color: #fff; background: var(--ruby);
+  border-radius: 999px; padding: 14px 18px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 26px rgba(255, 47, 87, 0.42);
+}
+@media (prefers-reduced-motion: reduce) { .link::after { transition: none; } }
+
+/* ---------- Small-screen fixes, 2026-12-22 ----------
    1. Under 371 px wide the page was wider than the screen: the booking address could not break in the press kit's
       rows. It may break now (only where there is no room for it).
    2. The booking page and the "page not found" page have no bar across the top, so they must not leave room for one
