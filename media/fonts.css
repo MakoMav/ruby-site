@@ -1,2 +1,3 @@
 /* Written by site/build.py. Lists only the fonts found in the media folder. */
 @font-face { font-family: "Monoton"; src: url("fonts/Monoton-Regular.ttf") format("truetype"); font-weight: 100 900; font-stretch: 50% 200%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubyfest"; src: url("fonts/rubyfest-letters.ttf") format("truetype"); font-weight: 100 900; font-stretch: 50% 200%; font-style: normal; font-display: swap; }

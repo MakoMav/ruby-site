@@ -16,6 +16,7 @@
   --wine: #2c0713;
   --ruby: #b70a29;
   --hot: #ff2f57;
+  --fest: var(--hot);             /* the name RUBYFEST in its own letters. The press kit's own red is #d43636 */
   --rose: #e5566e;
   --blush: #ffd9e0;
   --cream: #f6eee4;
@@ -323,6 +324,18 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }   
 /* The word RUBY inside a headline, in the sign's own letters. */
 .rubyword { font-family: var(--sign); font-weight: 400; font-size: 1.7em; line-height: 0.82; letter-spacing: 0.03em; white-space: nowrap; vertical-align: -0.06em; color: var(--hot); text-shadow: 0 0 26px rgba(255, 47, 87, 0.6), 0 0 70px rgba(183, 10, 41, 0.55); }
 .title--world { line-height: 1.14; }
+/* The name RUBYFEST where it stands as a name (a headline, a row's title): the press kit's letters, in the lit
+   red, solid, no glow. Small text keeps the plain face. The font file holds these eight letters and no others. */
+.festname {
+  font-family: "Rubyfest", var(--display); font-weight: 400; font-stretch: 100%; font-style: normal;
+  text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap; color: var(--fest); text-shadow: none;
+}
+/* Three places style every span inside them. The name is not one of those spans. */
+.winter__title .festname { display: inline; color: var(--fest); }
+.day__title .festname, .nights .festname {
+  display: inline; margin: 0; max-width: none; font: inherit; font-family: "Rubyfest", var(--display); font-weight: 400;
+  letter-spacing: 0.01em; text-transform: uppercase; color: var(--fest); text-shadow: none;
+}
 .listen__go { margin: 28px 0 0; }   /* the Pre-order button (only there with a PREORDER_LINK in site/show.txt) */
 @supports not (-webkit-text-stroke: 1px red) { .title__hollow { color: var(--hot); } }
 /* On a phone the headline is the phone's own heavy face (see the top of this file). San Francisco is drawn from
@@ -748,7 +761,7 @@ html[data-show-ends] .fest { --back-top: clamp(300px, 230px + 26vw, 400px); }   
 .fest__label { font: 700 11px/1 var(--text); letter-spacing: 0.26em; text-transform: uppercase; color: var(--dust); margin: 0 0 14px; }
 
 /* Sized from the column it sits in, so "On January 29," always stays on one line. */
-.winter__title { font-size: clamp(26px, 6.2vw, 58px); text-wrap: wrap; margin-top: 0; color: var(--hot); }
+.winter__title { font-size: clamp(26px, 6.2vw, 58px); text-wrap: wrap; margin-top: 0; color: var(--cream); }
 @supports (font-size: 1cqw) { .winter__title { font-size: clamp(26px, 8.9cqw, 60px); } }
 .winter__title span { display: block; color: var(--cream); text-wrap: balance; }
 .winter__say { font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--text); max-width: 31em; margin-top: 16px; color: rgba(246, 238, 228, 0.93); }
