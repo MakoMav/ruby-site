@@ -349,7 +349,7 @@
   var ctx = canvas.getContext ? canvas.getContext('2d') : null;
   var bctx = ballCanvas && ballCanvas.getContext ? ballCanvas.getContext('2d') : null;
 
-  var REEL_START = 18.5;        // the reel's first play begins on Micah at the mic in the red room; then it loops
+  var REEL_START = 0;           // the reel plays from its first shot, Micah at the mic; then it loops
   var AUTO_FIND = 7;            // seconds: if nobody touches the light, it goes and finds Micah by itself
   // Where Micah is in the hero picture, as fractions of its width and height (hero-micah.jpg).
   var FACE = { x: 0.39, y: 0.21 };
